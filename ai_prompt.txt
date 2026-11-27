@@ -1,0 +1,25 @@
+i want to make a scrambler
+but the logic will be handwritten
+
+A : style
+- minimal, soft outlines, slightly rice white background
+- i need a minimal chinese and english font (monospace)
+- for any outlines (prefer black), make sure the sizes are consistent
+
+B : layout & animation
+- in the center, make a big button that says SCRAMBLE (nothing more, nothing less)
+- after pressing the button, scroll down
+- down will be 4 square outlines (dashed ---), ordered vertically and leaned to the less (make confortable padding)
+- animation is for each cube, fly and fade in from the right side spinning horizontally quickly, then parking in the square outline fastest, all in 0.5 seconds per square
+- the moment the cube parks in, make a sparkle effect (with lines of white filling, and black outline) 
+- there will be 6 types of cubes, order them 0-5 with the colors of the rainbow, but mildly blanded to soften
+
+C : rules & as of now
+- files: index.html, style.css, logic.js
+- enforce snake_case everywhere, no matter what, use SCREAMING_SNAKE for constants
+- 8 indentation for html and css
+- use allman style in html and css
+- i will write the logic.css
+- if you need js for for the webpage elements or animations, make a page_script.js
+- use clear naming, do not prefer abreviations unless well known
+- just use an array of {0, 3, 2, 5} temporarily as im testing first
