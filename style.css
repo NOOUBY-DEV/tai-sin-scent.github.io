@@ -6,6 +6,7 @@
         --slot_size: 168px;
         --cube_size: 108px;
         --cube_half: 54px;
+        --fly_start_x: 480px;
 
         /* Softened rainbow palette (0 to 5) */
         --cube_color_0: #E58C8A;
@@ -54,7 +55,7 @@ body
 
 .brand_title
 {
-        font-size: clamp(2.4rem, 5vw, 4.2rem);
+        font-size: clamp(2rem, 5vw, 4.2rem);
         font-weight: 700;
         line-height: 1.2;
         letter-spacing: 0.04em;
@@ -64,7 +65,7 @@ body
 .brand_subtitle
 {
         margin-top: 6px;
-        font-size: clamp(1rem, 1.8vw, 1.35rem);
+        font-size: clamp(0.95rem, 1.8vw, 1.35rem);
         line-height: 1.5;
         color: var(--outline_black);
         opacity: 0.85;
@@ -87,7 +88,7 @@ body
         border-radius: 15px;
         padding: 36px 84px;
         font-family: inherit;
-        font-size: 3rem;
+        font-size: clamp(2rem, 4.5vw, 3rem);
         font-weight: 700;
         letter-spacing: 0.14em;
         cursor: pointer;
@@ -148,6 +149,21 @@ body
         transform: translateY(10px);
 }
 
+.scroll_top_arrow
+{
+        display: inline-block;
+        font-size: 1.5rem;
+        font-weight: 700;
+        line-height: 1;
+        color: #FFFFFF;
+        transition: transform 0.22s ease;
+}
+
+.scroll_top_button:hover .scroll_top_arrow
+{
+        transform: translateY(-2px);
+}
+
 .result_section
 {
         min-height: 100vh;
@@ -193,6 +209,7 @@ body
 .ingredient_details
 {
         flex: 1 1 auto;
+        min-width: 0;
         min-height: var(--slot_size);
         padding: 18px 24px;
         border: var(--outline_width) solid var(--outline_black);
@@ -215,7 +232,7 @@ body
 
 .detail_line_chinese
 {
-        font-size: 1.15rem;
+        font-size: clamp(0.95rem, 1.4vw, 1.15rem);
         font-weight: 700;
         line-height: 1.55;
         color: var(--outline_black);
@@ -223,7 +240,7 @@ body
 
 .detail_line_english
 {
-        font-size: 1.05rem;
+        font-size: clamp(0.88rem, 1.25vw, 1.05rem);
         line-height: 1.5;
         color: var(--outline_black);
 }
@@ -263,7 +280,7 @@ body
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 1.725rem;
+        font-size: calc(var(--cube_size) * 0.32);
         font-weight: 700;
         color: var(--outline_black);
 }
@@ -282,7 +299,7 @@ body
 {
         width: 100%;
         height: 100%;
-        padding: 12px;
+        padding: calc(var(--cube_size) * 0.11);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -295,7 +312,7 @@ body
         aspect-ratio: 1 / 1;
         object-fit: cover;
         border: var(--outline_width) solid var(--outline_black);
-        border-radius: 12px;
+        border-radius: 10px;
         display: block;
 }
 
@@ -379,13 +396,199 @@ body
         position: absolute;
         top: 50%;
         left: 50%;
-        width: 33px;
-        height: 11px;
+        width: calc(var(--cube_size) * 0.3);
+        height: calc(var(--cube_size) * 0.1);
         background-color: #FFFFFF;
         border: var(--outline_width) solid var(--outline_black);
         border-radius: 999px;
         transform-origin: left center;
         animation: sparkle_burst 0.42s ease-out forwards;
+}
+
+/* iPad & tablet / smaller laptop viewports */
+@media (max-width: 1024px)
+{
+        :root
+        {
+                --slot_size: 138px;
+                --cube_size: 88px;
+                --cube_half: 44px;
+                --fly_start_x: 320px;
+        }
+
+        .top_banner
+        {
+                padding: 32px 32px 12px 36px;
+                gap: 16px;
+        }
+
+        .scramble_button
+        {
+                padding: 28px 64px;
+        }
+
+        .result_section
+        {
+                padding: 64px 32px;
+        }
+
+        .ingredient_list
+        {
+                gap: 28px;
+        }
+
+        .ingredient_row
+        {
+                gap: 24px;
+        }
+
+        .ingredient_details
+        {
+                padding: 14px 18px;
+                gap: 6px;
+        }
+}
+
+/* Compact / small resolution screens */
+@media (max-width: 680px)
+{
+        :root
+        {
+                --slot_size: 104px;
+                --cube_size: 66px;
+                --cube_half: 33px;
+                --fly_start_x: 200px;
+        }
+
+        .top_banner
+        {
+                padding: 24px 20px 10px 22px;
+                gap: 12px;
+        }
+
+        .hero_section
+        {
+                padding: 28px 20px;
+        }
+
+        .scramble_button
+        {
+                padding: 20px 44px;
+                border-radius: 12px;
+        }
+
+        .result_section
+        {
+                padding: 40px 18px 88px 18px;
+        }
+
+        .ingredient_list
+        {
+                gap: 20px;
+        }
+
+        .ingredient_row
+        {
+                gap: 14px;
+        }
+
+        .target_slot
+        {
+                border-radius: 12px;
+        }
+
+        .ingredient_details
+        {
+                padding: 12px 14px;
+                border-radius: 12px;
+                gap: 6px;
+        }
+
+        .scroll_top_button
+        {
+                right: 18px;
+                bottom: 18px;
+                width: 44px;
+                height: 44px;
+                border-radius: 10px;
+        }
+
+        .scroll_top_arrow
+        {
+                font-size: 1.25rem;
+        }
+}
+
+/* Sideways mobile / short landscape viewports */
+@media (max-height: 540px) and (orientation: landscape)
+{
+        :root
+        {
+                --slot_size: 108px;
+                --cube_size: 68px;
+                --cube_half: 34px;
+                --fly_start_x: 240px;
+        }
+
+        .top_banner
+        {
+                padding: 18px 28px 8px 32px;
+                gap: 8px;
+        }
+
+        .brand_title
+        {
+                font-size: clamp(1.6rem, 4.5vh, 2.5rem);
+        }
+
+        .brand_subtitle
+        {
+                margin-top: 2px;
+                font-size: clamp(0.85rem, 2.5vh, 1.05rem);
+        }
+
+        .hero_section
+        {
+                min-height: auto;
+                padding: 20px 28px 36px 28px;
+        }
+
+        .scramble_button
+        {
+                padding: 16px 44px;
+                font-size: clamp(1.4rem, 4.5vh, 2.1rem);
+                border-radius: 12px;
+        }
+
+        .result_section
+        {
+                min-height: auto;
+                padding: 28px 24px 72px 24px;
+        }
+
+        .ingredient_list
+        {
+                gap: 18px;
+        }
+
+        .ingredient_row
+        {
+                gap: 18px;
+        }
+
+        .ingredient_details
+        {
+                padding: 10px 16px;
+                gap: 4px;
+        }
+
+        .scroll_top_button
+        {
+                right: 18px;
+                bottom: 16px;
+                width: 42px;
+                height: 42px;
+        }
 }
 
 @keyframes character_fade_in
@@ -405,7 +608,7 @@ body
         0%
         {
                 opacity: 0;
-                transform: translateX(480px);
+                transform: translateX(var(--fly_start_x));
         }
         20%
         {
@@ -435,16 +638,16 @@ body
         0%
         {
                 opacity: 1;
-                transform: rotate(var(--ray_angle)) translateX(51px) scaleX(0.4);
+                transform: rotate(var(--ray_angle)) translateX(calc(var(--cube_size) * 0.47)) scaleX(0.4);
         }
         55%
         {
                 opacity: 1;
-                transform: rotate(var(--ray_angle)) translateX(78px) scaleX(1.1);
+                transform: rotate(var(--ray_angle)) translateX(calc(var(--cube_size) * 0.72)) scaleX(1.1);
         }
         100%
         {
                 opacity: 0;
-                transform: rotate(var(--ray_angle)) translateX(96px) scaleX(0.3);
+                transform: rotate(var(--ray_angle)) translateX(calc(var(--cube_size) * 0.89)) scaleX(0.3);
         }
 }
