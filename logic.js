@@ -41,26 +41,26 @@ function make_new_order()
 
         new_order.length = 4;
 
-        // [debug print]
-        {
-                console.log("--- new order ------------------------");
-
-        	new_order.forEach((ingredient) =>
-        	{
-        		console.log
-        		(
-        			"[ %s | %s ]\n├ %s\n╰─ %s",
-        			ingredient.name.english,
-        			ingredient.name.chinese,
-        			ingredient.explanation.english,
-        			ingredient.explanation.chinese
-        		);
-
-        	}
-        	);
-
-                console.log("--------------------------------------\n");
-        }
+        debug_log_order(new_order)
 
 	return new_order;
+}
+
+function debug_log_order(order)
+{
+        console.log("------------| new order |------------------------------------------------------------------------------");
+
+	order.forEach((ingredient) =>
+	{
+		console.log
+		(
+			"< %s | %s > \n├ %s\n╰─ %s",
+			ingredient.name.english,
+			ingredient.name.chinese,
+			ingredient.explanation.english,
+			ingredient.explanation.chinese
+		);
+
+	}
+	);
 }
