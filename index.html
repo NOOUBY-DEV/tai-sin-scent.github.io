@@ -19,11 +19,36 @@
                                 </div>
                         </section>
 
-                        <section class="hero_section">
-                                <button id="scramble_button" class="scramble_button" type="button">抽籤</button>
+                        <section class="hero_section" aria-label="Fortune topic selection">
+                                <div class="option_button_group">
+                                        <button id="option_finance_button" class="option_choice_button" data-category_id="finance" type="button">財運</button>
+                                        <button id="option_love_button" class="option_choice_button" data-category_id="love" type="button">愛情</button>
+                                        <button id="option_school_work_button" class="option_choice_button" data-category_id="school_or_work" type="button">學業/事業</button>
+                                </div>
                         </section>
 
-                        <section id="result_section" class="result_section">
+                        <section id="fortune_stage_section" class="fortune_stage_section" aria-label="Fortune draw stage">
+                                <div class="fortune_stage_inner">
+                                        <div id="loading_dots_indicator" class="loading_dots_indicator" aria-live="polite"></div>
+
+                                        <div id="lucky_phrase_slot" class="lucky_phrase_slot">
+                                                <div id="lucky_phrase_box" class="lucky_phrase_box"></div>
+                                        </div>
+
+                                        <div id="chim_reveal_area" class="chim_reveal_area">
+                                                <div class="chim_marquee_frame">
+                                                        <p id="chim_scrolling_text" class="chim_scrolling_text"></p>
+                                                </div>
+                                                <button id="continue_to_cubes_button" class="option_choice_button continue_action_button" type="button">繼續</button>
+                                        </div>
+                                </div>
+                        </section>
+
+                        <section id="result_section" class="result_section" aria-label="Five ingredient cubes">
+                                <div class="formula_banner">
+                                        <p id="formula_title_display" class="formula_title_display"></p>
+                                </div>
+
                                 <div class="ingredient_list">
                                         <div class="ingredient_row" data-row_index="0">
                                                 <div class="target_slot" data-slot_index="0"></div>
@@ -52,6 +77,14 @@
                                         <div class="ingredient_row" data-row_index="3">
                                                 <div class="target_slot" data-slot_index="3"></div>
                                                 <div class="ingredient_details" data-detail_index="3">
+                                                        <p class="detail_line_chinese"></p>
+                                                        <p class="detail_line_english"></p>
+                                                </div>
+                                        </div>
+
+                                        <div class="ingredient_row" data-row_index="4">
+                                                <div class="target_slot" data-slot_index="4"></div>
+                                                <div class="ingredient_details" data-detail_index="4">
                                                         <p class="detail_line_chinese"></p>
                                                         <p class="detail_line_english"></p>
                                                 </div>

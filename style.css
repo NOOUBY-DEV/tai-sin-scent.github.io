@@ -3,10 +3,11 @@
         --background_rice_white: #F7F5EE;
         --outline_black: #1E1E1E;
         --outline_width: 2px;
-        --slot_size: 168px;
-        --cube_size: 108px;
-        --cube_half: 54px;
-        --fly_start_x: 480px;
+        --slot_size: 132px;
+        --cube_size: 86px;
+        --cube_half: 43px;
+        --fly_start_x: 460px;
+        --fly_start_y: -360px;
 
         /* Softened rainbow palette (0 to 5) */
         --cube_color_0: #E58C8A;
@@ -106,29 +107,43 @@ body
         padding: 28px 48px 64px 48px;
 }
 
-.scramble_button
+.option_button_group
+{
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+}
+
+.option_choice_button
 {
         background-color: var(--background_rice_white);
         color: var(--outline_black);
         border: var(--outline_width) solid var(--outline_black);
         border-radius: 15px;
-        padding: 32px 76px;
+        padding: 24px 44px;
         font-family: inherit;
-        font-size: clamp(2rem, 4.5vw, 3rem);
+        font-size: clamp(1.35rem, 2.8vw, 2.1rem);
         font-weight: 700;
-        letter-spacing: 0.14em;
+        letter-spacing: 0.1em;
         cursor: pointer;
         transition: transform 0.15s ease, background-color 0.15s ease;
 }
 
-.scramble_button:hover
+.option_choice_button:hover
 {
         background-color: #EFECE2;
 }
 
-.scramble_button:active
+.option_choice_button:active
 {
         transform: scale(0.97);
+}
+
+.option_choice_button.is_selected
+{
+        background-color: #E7E2D3;
 }
 
 .scroll_top_button
@@ -190,20 +205,141 @@ body
         transform: translateY(-2px);
 }
 
+/* Blank fortune stage section */
+.fortune_stage_section
+{
+        min-height: 100vh;
+        width: 100%;
+        padding: 80px 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+}
+
+.fortune_stage_inner
+{
+        position: relative;
+        width: 100%;
+        max-width: 920px;
+        min-height: 360px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 28px;
+}
+
+.loading_dots_indicator
+{
+        position: absolute;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        font-size: clamp(2rem, 4vw, 3.2rem);
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        color: var(--outline_black);
+}
+
+.loading_dots_indicator.is_active
+{
+        display: flex;
+}
+
+.lucky_phrase_slot
+{
+        position: relative;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 18px 28px;
+}
+
+.lucky_phrase_slot.is_active
+{
+        display: flex;
+}
+
+.lucky_phrase_box
+{
+        background-color: var(--background_rice_white);
+        color: var(--outline_black);
+        border: var(--outline_width) solid var(--outline_black);
+        border-radius: 15px;
+        padding: 24px 44px;
+        font-family: inherit;
+        font-size: clamp(1.35rem, 2.8vw, 2.1rem);
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-align: center;
+        animation: phrase_spin_in_from_top_right 0.5s cubic-bezier(0.12, 0.94, 0.2, 1) forwards;
+}
+
+.chim_reveal_area
+{
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+        width: 100%;
+        max-width: 760px;
+}
+
+.chim_reveal_area.is_visible
+{
+        display: flex;
+}
+
+.chim_scrolling_text
+{
+        width: 100%;
+        text-align: center;
+        font-size: clamp(1.05rem, 1.8vw, 1.4rem);
+        font-weight: 700;
+        line-height: 1.5;
+        letter-spacing: 0.06em;
+        color: var(--outline_black);
+}
+
+.continue_action_button
+{
+        padding: 18px 40px;
+}
+
+/* 5-cube ingredient section */
 .result_section
 {
         min-height: 100vh;
         display: flex;
+        flex-direction: column;
         align-items: center;
         justify-content: center;
-        padding: 96px 48px;
+        gap: 28px;
+        padding: 64px 48px 96px 48px;
+}
+
+.formula_banner
+{
+        width: 100%;
+        max-width: 1080px;
+        text-align: center;
+}
+
+.formula_title_display
+{
+        font-size: clamp(1.2rem, 2.2vw, 1.75rem);
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: var(--outline_black);
 }
 
 .ingredient_list
 {
         display: flex;
         flex-direction: column;
-        gap: 42px;
+        gap: 24px;
         width: 100%;
         max-width: 1080px;
         margin: 0 auto;
@@ -214,7 +350,7 @@ body
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 36px;
+        gap: 28px;
         min-height: var(--slot_size);
 }
 
@@ -237,14 +373,14 @@ body
         flex: 1 1 auto;
         min-width: 0;
         min-height: var(--slot_size);
-        padding: 18px 24px;
+        padding: 14px 20px;
         border: var(--outline_width) solid var(--outline_black);
         border-radius: 15px;
-        background-color: var(--background_rice_white);
+        background-color: var(--ingredient_box_color, var(--background_rice_white));
         display: flex;
         flex-direction: column;
         justify-content: center;
-        gap: 10px;
+        gap: 6px;
         opacity: 0;
         transform: translateX(12px);
         transition: opacity 0.35s ease, transform 0.35s ease;
@@ -258,16 +394,16 @@ body
 
 .detail_line_chinese
 {
-        font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+        font-size: clamp(0.9rem, 1.3vw, 1.08rem);
         font-weight: 700;
-        line-height: 1.55;
+        line-height: 1.45;
         color: var(--outline_black);
 }
 
 .detail_line_english
 {
-        font-size: clamp(0.88rem, 1.25vw, 1.05rem);
-        line-height: 1.5;
+        font-size: clamp(0.82rem, 1.15vw, 0.98rem);
+        line-height: 1.45;
         color: var(--outline_black);
 }
 
@@ -320,7 +456,6 @@ body
         background-color: var(--face_shade_color, transparent);
 }
 
-/* Dice-like rounded inner padded texture on the front-facing side */
 .dice_texture_frame
 {
         width: 100%;
@@ -378,7 +513,6 @@ body
         transform: rotateX(-90deg) translateZ(var(--cube_half));
 }
 
-/* 0 to 5 Softened Rainbow Cube Types */
 .cube_type_0
 {
         --active_cube_color: var(--cube_color_0);
@@ -409,7 +543,6 @@ body
         --active_cube_color: var(--cube_color_5);
 }
 
-/* White fill with black outline sparkle lines on park */
 .sparkle_container
 {
         position: absolute;
@@ -431,15 +564,15 @@ body
         animation: sparkle_burst 0.42s ease-out forwards;
 }
 
-/* iPad & tablet / smaller laptop viewports */
 @media (max-width: 1024px)
 {
         :root
         {
-                --slot_size: 138px;
-                --cube_size: 88px;
-                --cube_half: 44px;
+                --slot_size: 108px;
+                --cube_size: 70px;
+                --cube_half: 35px;
                 --fly_start_x: 320px;
+                --fly_start_y: -260px;
         }
 
         .top_banner
@@ -463,42 +596,47 @@ body
                 padding: 24px 32px 48px 32px;
         }
 
-        .scramble_button
+        .option_choice_button
         {
-                padding: 28px 64px;
+                padding: 20px 34px;
+        }
+
+        .fortune_stage_section
+        {
+                padding: 56px 32px;
         }
 
         .result_section
         {
-                padding: 64px 32px;
+                padding: 48px 32px;
         }
 
         .ingredient_list
         {
-                gap: 28px;
+                gap: 18px;
         }
 
         .ingredient_row
         {
-                gap: 24px;
+                gap: 20px;
         }
 
         .ingredient_details
         {
-                padding: 14px 18px;
-                gap: 6px;
+                padding: 12px 16px;
+                gap: 4px;
         }
 }
 
-/* Compact / small resolution screens */
 @media (max-width: 680px)
 {
         :root
         {
-                --slot_size: 104px;
-                --cube_size: 66px;
-                --cube_half: 33px;
+                --slot_size: 84px;
+                --cube_size: 54px;
+                --cube_half: 27px;
                 --fly_start_x: 200px;
+                --fly_start_y: -180px;
         }
 
         .top_banner
@@ -523,25 +661,42 @@ body
                 padding: 20px 20px 36px 20px;
         }
 
-        .scramble_button
+        .option_button_group
         {
-                padding: 20px 44px;
+                gap: 14px;
+        }
+
+        .option_choice_button
+        {
+                padding: 16px 24px;
+                border-radius: 12px;
+        }
+
+        .fortune_stage_section
+        {
+                padding: 40px 18px;
+        }
+
+        .lucky_phrase_box
+        {
+                padding: 18px 24px;
                 border-radius: 12px;
         }
 
         .result_section
         {
-                padding: 40px 18px 88px 18px;
+                padding: 36px 16px 88px 16px;
+                gap: 20px;
         }
 
         .ingredient_list
         {
-                gap: 20px;
+                gap: 14px;
         }
 
         .ingredient_row
         {
-                gap: 14px;
+                gap: 12px;
         }
 
         .target_slot
@@ -551,9 +706,9 @@ body
 
         .ingredient_details
         {
-                padding: 12px 14px;
+                padding: 10px 12px;
                 border-radius: 12px;
-                gap: 6px;
+                gap: 4px;
         }
 
         .scroll_top_button
@@ -571,15 +726,15 @@ body
         }
 }
 
-/* Sideways mobile / short landscape viewports */
 @media (max-height: 540px) and (orientation: landscape)
 {
         :root
         {
-                --slot_size: 108px;
-                --cube_size: 68px;
-                --cube_half: 34px;
+                --slot_size: 86px;
+                --cube_size: 56px;
+                --cube_half: 28px;
                 --fly_start_x: 240px;
+                --fly_start_y: -160px;
         }
 
         .top_banner
@@ -615,10 +770,10 @@ body
                 padding: 14px 28px 28px 28px;
         }
 
-        .scramble_button
+        .option_choice_button
         {
-                padding: 16px 44px;
-                font-size: clamp(1.4rem, 4.5vh, 2.1rem);
+                padding: 14px 26px;
+                font-size: clamp(1.15rem, 3.8vh, 1.7rem);
                 border-radius: 12px;
         }
 
@@ -630,18 +785,18 @@ body
 
         .ingredient_list
         {
-                gap: 18px;
+                gap: 14px;
         }
 
         .ingredient_row
         {
-                gap: 18px;
+                gap: 14px;
         }
 
         .ingredient_details
         {
-                padding: 10px 16px;
-                gap: 4px;
+                padding: 8px 14px;
+                gap: 3px;
         }
 
         .scroll_top_button
@@ -692,6 +847,24 @@ body
         100%
         {
                 transform: rotateX(-20deg) rotateY(-24deg);
+        }
+}
+
+@keyframes phrase_spin_in_from_top_right
+{
+        0%
+        {
+                opacity: 0;
+                transform: translate(var(--fly_start_x), var(--fly_start_y)) rotate(1080deg) scale(0.85);
+        }
+        20%
+        {
+                opacity: 1;
+        }
+        100%
+        {
+                opacity: 1;
+                transform: translate(0, 0) rotate(0deg) scale(1);
         }
 }
 

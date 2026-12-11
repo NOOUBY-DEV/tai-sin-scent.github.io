@@ -9,6 +9,12 @@ const CHARACTER_FADE_DURATION_MS = 80;
 const ROW_TEXT_STAGGER_MS = 100;
 const SCROLL_UP_DURATION_MS = 480;
 
+const FAKE_LOADING_DURATION_MS = 3000;
+const LOADING_DOTS_STEP_MS = 350;
+const PHRASE_SPIN_DURATION_MS = 500;
+const POST_PHRASE_CHIM_DELAY_MS = 300;
+const RAINBOW_COLOR_COUNT = 6;
+
 const TOP_SCROLL_THRESHOLD_PX = 24;
 
 const TEXTURE_FOLDER_PATH = "./ingredient_textures";
@@ -24,7 +30,8 @@ const DAUK_VOLUME = 0.7;
 const DING_VOLUME = 0.75;
 
 const SPARKLE_RAY_ANGLES = [0, 45, 90, 135, 180, 225, 270, 315];
-const CUBE_FACE_CLASSES = [
+const CUBE_FACE_CLASSES =
+[
         "face_front",
         "face_back",
         "face_right",
@@ -40,6 +47,7 @@ let active_timer_ids = [];
 let scroll_animation_frame_id = null;
 let active_scroll_cleanup = null;
 let shared_audio_context = null;
+let current_preloaded_draw = null;
 
 function get_audio_context()
 {
@@ -388,13 +396,18 @@ function scroll_element_into_center_and_wait(target_element, on_scroll_settled)
 
 function resolve_ingredient_index(selected_ingredient)
 {
-        if (typeof all_ingredients !== "undefined" && Array.isArray(all_ingredients))
+        if (selected_ingredient && typeof selected_ingredient.id === "number")
         {
-                const found_index = all_ingredients.indexOf(selected_ingredient);
-                if (found_index !== -1)
-                {
-                        return found_index;
-                }
+                return selected_ingredient.id % RAINBOW_COLOR_COUNT;
+        }
+        return 0;
+}
+
+function resolve_ingredient_asset_id(selected_ingredient)
+{
+        if (selected_ingredient && typeof selected_ingredient.id === "number")
+        {
+                return selected_ingredient.id;
         }
         return 0;
 }
@@ -421,21 +434,21 @@ function create_sparkle_effect(target_slot)
         target_slot.appendChild(sparkle_container);
 }
 
-function build_front_texture_content(cube_type_index)
+function build_front_texture_content(asset_id)
 {
         const texture_frame = document.createElement("div");
         texture_frame.className = "dice_texture_frame";
 
         const texture_image = document.createElement("img");
         texture_image.className = "dice_texture_image";
-        texture_image.src = TEXTURE_FOLDER_PATH + "/" + cube_type_index + TEXTURE_FILE_EXTENSION;
-        texture_image.alt = "Ingredient " + cube_type_index;
+        texture_image.src = TEXTURE_FOLDER_PATH + "/" + asset_id + TEXTURE_FILE_EXTENSION;
+        texture_image.alt = "Ingredient " + asset_id;
 
         texture_frame.appendChild(texture_image);
         return texture_frame;
 }
 
-function build_cube_element(cube_type_index)
+function build_cube_element(cube_type_index, asset_id)
 {
         const flight_wrapper = document.createElement("div");
         flight_wrapper.className = "cube_flight_wrapper cube_type_" + cube_type_index;
@@ -451,7 +464,7 @@ function build_cube_element(cube_type_index)
 
                 if (face_class_name === "face_front")
                 {
-                        cube_face.appendChild(build_front_texture_content(cube_type_index));
+                        cube_face.appendChild(build_front_texture_content(asset_id));
                 }
                 else
                 {
@@ -465,11 +478,11 @@ function build_cube_element(cube_type_index)
         return { flight_wrapper: flight_wrapper, cube_body: cube_body };
 }
 
-function spawn_cube_into_slot(target_slot, cube_type_index)
+function spawn_cube_into_slot(target_slot, cube_type_index, asset_id)
 {
         target_slot.innerHTML = "";
 
-        const cube_parts = build_cube_element(cube_type_index);
+        const cube_parts = build_cube_element(cube_type_index, asset_id);
         let sparkle_triggered = false;
 
         play_swoosh_sound();
@@ -531,6 +544,15 @@ function reveal_ingredient_details(detail_box, selected_ingredient, on_row_compl
         const chinese_text = selected_ingredient.name.chinese + " — " + selected_ingredient.explanation.chinese;
         const english_text = selected_ingredient.name.english + " — " + selected_ingredient.explanation.english;
 
+        if (selected_ingredient.box_color)
+        {
+                detail_box.style.setProperty("--ingredient_box_color", selected_ingredient.box_color);
+        }
+        else
+        {
+                detail_box.style.removeProperty("--ingredient_box_color");
+        }
+
         chinese_line.innerHTML = "";
         english_line.innerHTML = "";
         detail_box.classList.add("is_visible");
@@ -557,11 +579,120 @@ function reset_detail_boxes(detail_boxes)
         for (let index = 0; index < detail_boxes.length; index++)
         {
                 detail_boxes[index].classList.remove("is_visible");
+                detail_boxes[index].style.removeProperty("--ingredient_box_color");
                 const chinese_line = detail_boxes[index].querySelector(".detail_line_chinese");
                 const english_line = detail_boxes[index].querySelector(".detail_line_english");
                 chinese_line.innerHTML = "";
                 english_line.innerHTML = "";
         }
+}
+
+function reset_fortune_stage()
+{
+        const loading_indicator = document.getElementById("loading_dots_indicator");
+        const phrase_slot = document.getElementById("lucky_phrase_slot");
+        const phrase_box = document.getElementById("lucky_phrase_box");
+        const chim_area = document.getElementById("chim_reveal_area");
+        const chim_text = document.getElementById("chim_scrolling_text");
+
+        if (loading_indicator)
+        {
+                loading_indicator.textContent = "";
+                loading_indicator.classList.remove("is_active");
+        }
+        if (phrase_slot)
+        {
+                phrase_slot.classList.remove("is_active");
+        }
+        if (phrase_box)
+        {
+                phrase_box.textContent = "";
+        }
+        if (chim_area)
+        {
+                chim_area.classList.remove("is_visible");
+        }
+        if (chim_text)
+        {
+                chim_text.innerHTML = "";
+        }
+}
+
+function run_phrase_and_chim_sequence(preloaded_draw)
+{
+        const loading_indicator = document.getElementById("loading_dots_indicator");
+        const phrase_slot = document.getElementById("lucky_phrase_slot");
+        const phrase_box = document.getElementById("lucky_phrase_box");
+        const chim_area = document.getElementById("chim_reveal_area");
+        const chim_text = document.getElementById("chim_scrolling_text");
+
+        let dot_step = 1;
+        if (loading_indicator)
+        {
+                loading_indicator.classList.add("is_active");
+                loading_indicator.textContent = ".";
+        }
+
+        const dots_interval_id = setInterval(function cycle_loading_dots()
+        {
+                dot_step = (dot_step % 3) + 1;
+                if (loading_indicator)
+                {
+                        loading_indicator.textContent = ".".repeat(dot_step);
+                }
+        }, LOADING_DOTS_STEP_MS);
+
+        active_timer_ids.push(dots_interval_id);
+
+        const loading_done_timer_id = setTimeout(function show_spinning_phrase_box()
+        {
+                clearInterval(dots_interval_id);
+
+                if (loading_indicator)
+                {
+                        loading_indicator.textContent = "";
+                        loading_indicator.classList.remove("is_active");
+                }
+
+                if (phrase_slot && phrase_box)
+                {
+                        phrase_box.textContent = preloaded_draw.lucky_phrase;
+                        phrase_slot.classList.add("is_active");
+                        play_swoosh_sound();
+
+                        const phrase_spark_timer_id = setTimeout(function trigger_phrase_spark()
+                        {
+                                create_sparkle_effect(phrase_slot);
+                                play_dauk_sound();
+                        }, PHRASE_SPIN_DURATION_MS);
+
+                        active_timer_ids.push(phrase_spark_timer_id);
+                }
+
+                const chim_reveal_timer_id = setTimeout(function reveal_chim_and_continue()
+                {
+                        const chim_full_text =
+                                preloaded_draw.category_chinese +
+                                " · " +
+                                preloaded_draw.high_low_chim +
+                                " (" +
+                                preloaded_draw.high_low_chim_english +
+                                ")";
+
+                        if (chim_area)
+                        {
+                                chim_area.classList.add("is_visible");
+                        }
+                        if (chim_text)
+                        {
+                                type_fading_text(chim_text, chim_full_text);
+                        }
+                }, PHRASE_SPIN_DURATION_MS + POST_PHRASE_CHIM_DELAY_MS);
+
+                active_timer_ids.push(chim_reveal_timer_id);
+        }, FAKE_LOADING_DURATION_MS);
+
+        active_timer_ids.push(loading_done_timer_id);
 }
 
 function start_scramble_sequence(order_ingredients, target_slots, detail_boxes)
@@ -570,11 +701,12 @@ function start_scramble_sequence(order_ingredients, target_slots, detail_boxes)
         {
                 const ingredient_item = order_ingredients[index];
                 const cube_type_index = resolve_ingredient_index(ingredient_item);
+                const asset_id = resolve_ingredient_asset_id(ingredient_item);
                 const delay_ms = index * CUBE_STAGGER_DELAY_MS;
 
                 const timeout_id = setTimeout(function trigger_slot()
                 {
-                        spawn_cube_into_slot(target_slots[index], cube_type_index);
+                        spawn_cube_into_slot(target_slots[index], cube_type_index, asset_id);
                 }, delay_ms);
 
                 active_timer_ids.push(timeout_id);
@@ -621,15 +753,71 @@ function start_scramble_sequence(order_ingredients, target_slots, detail_boxes)
         }
 }
 
-function handle_scramble_click()
+function handle_category_option_click(category_id, clicked_button)
+{
+        unlock_audio_context();
+        clear_pending_timers();
+
+        const all_option_buttons = document.querySelectorAll(".option_choice_button[data-category_id]");
+        for (let index = 0; index < all_option_buttons.length; index++)
+        {
+                all_option_buttons[index].classList.remove("is_selected");
+        }
+        if (clicked_button)
+        {
+                clicked_button.classList.add("is_selected");
+        }
+
+        current_preloaded_draw = typeof preload_fortune_draw === "function"
+                ? preload_fortune_draw(category_id)
+                : null;
+
+        const target_slots = document.querySelectorAll(".target_slot");
+        const detail_boxes = document.querySelectorAll(".ingredient_details");
+        const formula_title = document.getElementById("formula_title_display");
+
+        for (let index = 0; index < target_slots.length; index++)
+        {
+                target_slots[index].innerHTML = "";
+        }
+        reset_detail_boxes(detail_boxes);
+        reset_fortune_stage();
+
+        if (formula_title && current_preloaded_draw)
+        {
+                formula_title.textContent =
+                        current_preloaded_draw.category_chinese +
+                        " · " +
+                        current_preloaded_draw.high_low_chim +
+                        " — " +
+                        current_preloaded_draw.formula_name;
+        }
+
+        const fortune_stage_section = document.getElementById("fortune_stage_section");
+
+        scroll_element_into_center_and_wait(fortune_stage_section, function after_stage_scroll_finishes()
+        {
+                const pre_stage_timer = setTimeout(function begin_stage_after_pause()
+                {
+                        if (current_preloaded_draw)
+                        {
+                                run_phrase_and_chim_sequence(current_preloaded_draw);
+                        }
+                }, POST_SCROLL_ANIMATION_DELAY_MS);
+
+                active_timer_ids.push(pre_stage_timer);
+        });
+}
+
+function handle_continue_to_cubes_click()
 {
         unlock_audio_context();
 
-        const ingredient_list = document.querySelector(".ingredient_list");
+        const result_section = document.getElementById("result_section");
         const target_slots = document.querySelectorAll(".target_slot");
         const detail_boxes = document.querySelectorAll(".ingredient_details");
         const order_ingredients = typeof make_new_order === "function"
-                ? make_new_order()
+                ? make_new_order(current_preloaded_draw)
                 : [];
 
         clear_pending_timers();
@@ -640,9 +828,9 @@ function handle_scramble_click()
         }
         reset_detail_boxes(detail_boxes);
 
-        scroll_element_into_center_and_wait(ingredient_list, function after_scroll_finishes()
+        scroll_element_into_center_and_wait(result_section, function after_cubes_scroll_finishes()
         {
-                const pre_animation_timer = setTimeout(function begin_sequence_after_pause()
+                const pre_animation_timer = setTimeout(function begin_cubes_after_pause()
                 {
                         start_scramble_sequence(order_ingredients, target_slots, detail_boxes);
                 }, POST_SCROLL_ANIMATION_DELAY_MS);
@@ -667,9 +855,23 @@ document.addEventListener("DOMContentLoaded", function initialize_page()
         update_scroll_top_button_visibility();
         get_audio_context();
 
-        const scramble_button = document.getElementById("scramble_button");
-        const scroll_top_button = document.getElementById("scroll_top_button");
+        const option_buttons = document.querySelectorAll(".option_choice_button[data-category_id]");
+        for (let index = 0; index < option_buttons.length; index++)
+        {
+                const button_element = option_buttons[index];
+                const category_id = button_element.getAttribute("data-category_id");
+                button_element.addEventListener("click", function on_option_click()
+                {
+                        handle_category_option_click(category_id, button_element);
+                });
+        }
 
-        scramble_button.addEventListener("click", handle_scramble_click);
+        const continue_button = document.getElementById("continue_to_cubes_button");
+        if (continue_button)
+        {
+                continue_button.addEventListener("click", handle_continue_to_cubes_click);
+        }
+
+        const scroll_top_button = document.getElementById("scroll_top_button");
         scroll_top_button.addEventListener("click", animate_scroll_to_top);
 });
