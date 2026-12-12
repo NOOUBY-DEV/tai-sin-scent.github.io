@@ -39,8 +39,35 @@ body
         overflow-x: hidden;
 }
 
+.top_right_disclaimer_link
+{
+        position: absolute;
+        top: 20px;
+        right: 28px;
+        z-index: 120;
+        background: none;
+        border: none;
+        padding: 4px 2px;
+        color: var(--outline_black);
+        font-family: inherit;
+        font-size: clamp(0.78rem, 1.1vw, 0.92rem);
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-decoration: none;
+        cursor: pointer;
+        opacity: 0.85;
+        transition: opacity 0.15s ease;
+}
+
+.top_right_disclaimer_link:hover
+{
+        opacity: 1;
+        text-decoration: underline;
+}
+
 .page_container
 {
+        position: relative;
         width: 100%;
         min-height: 100vh;
 }
@@ -51,7 +78,7 @@ body
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        gap: 24px;
+        gap: 14px;
 }
 
 .brand_title
@@ -65,11 +92,19 @@ body
 
 .brand_subtitle
 {
-        margin-top: 6px;
+        margin-top: 4px;
         font-size: clamp(0.95rem, 1.8vw, 1.35rem);
         line-height: 1.5;
         color: var(--outline_black);
         opacity: 0.85;
+}
+
+.brand_subtitle_english
+{
+        font-size: clamp(0.84rem, 1.3vw, 1.05rem);
+        line-height: 1.45;
+        color: var(--outline_black);
+        opacity: 0.72;
 }
 
 .banner_image_section
@@ -317,7 +352,7 @@ body
         align-items: center;
         justify-content: center;
         gap: 28px;
-        padding: 64px 48px 96px 48px;
+        padding: 64px 48px 140px 48px;
 }
 
 .formula_banner
@@ -405,6 +440,66 @@ body
         font-size: clamp(0.82rem, 1.15vw, 0.98rem);
         line-height: 1.45;
         color: var(--outline_black);
+}
+
+/* Bottom safety disclaimer section, outside result_section viewport */
+.disclaimer_section
+{
+        min-height: 100vh;
+        width: 100%;
+        padding: 96px 48px 112px 56px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+}
+
+.disclaimer_content
+{
+        width: 100%;
+        max-width: 1080px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+}
+
+.disclaimer_heading
+{
+        font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+        font-weight: 700;
+        line-height: 1.35;
+        color: var(--outline_black);
+}
+
+.disclaimer_heading_english
+{
+        font-size: clamp(0.92rem, 1.35vw, 1.12rem);
+        line-height: 1.4;
+        color: var(--outline_black);
+        opacity: 0.78;
+}
+
+.disclaimer_entry
+{
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding-top: 8px;
+}
+
+.disclaimer_line_chinese
+{
+        font-size: clamp(0.92rem, 1.3vw, 1.08rem);
+        font-weight: 700;
+        line-height: 1.55;
+        color: var(--outline_black);
+}
+
+.disclaimer_line_english
+{
+        font-size: clamp(0.84rem, 1.15vw, 0.98rem);
+        line-height: 1.5;
+        color: var(--outline_black);
+        opacity: 0.85;
 }
 
 .typewriter_character
@@ -575,10 +670,16 @@ body
                 --fly_start_y: -260px;
         }
 
+        .top_right_disclaimer_link
+        {
+                top: 16px;
+                right: 24px;
+        }
+
         .top_banner
         {
-                padding: 32px 32px 12px 36px;
-                gap: 16px;
+                padding: 36px 32px 12px 36px;
+                gap: 12px;
         }
 
         .banner_image_section
@@ -608,7 +709,12 @@ body
 
         .result_section
         {
-                padding: 48px 32px;
+                padding: 48px 32px 120px 32px;
+        }
+
+        .disclaimer_section
+        {
+                padding: 72px 32px 96px 36px;
         }
 
         .ingredient_list
@@ -639,10 +745,16 @@ body
                 --fly_start_y: -180px;
         }
 
+        .top_right_disclaimer_link
+        {
+                top: 14px;
+                right: 18px;
+        }
+
         .top_banner
         {
-                padding: 24px 20px 10px 22px;
-                gap: 12px;
+                padding: 34px 20px 10px 22px;
+                gap: 10px;
         }
 
         .banner_image_section
@@ -685,8 +797,13 @@ body
 
         .result_section
         {
-                padding: 36px 16px 88px 16px;
+                padding: 36px 16px 110px 16px;
                 gap: 20px;
+        }
+
+        .disclaimer_section
+        {
+                padding: 56px 20px 96px 22px;
         }
 
         .ingredient_list
@@ -739,7 +856,7 @@ body
 
         .top_banner
         {
-                padding: 18px 28px 8px 32px;
+                padding: 28px 28px 8px 32px;
                 gap: 8px;
         }
 
@@ -780,7 +897,13 @@ body
         .result_section
         {
                 min-height: auto;
-                padding: 28px 24px 72px 24px;
+                padding: 28px 24px 96px 24px;
+        }
+
+        .disclaimer_section
+        {
+                min-height: auto;
+                padding: 36px 24px 88px 32px;
         }
 
         .ingredient_list

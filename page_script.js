@@ -282,6 +282,23 @@ function animate_scroll_to_top()
         scroll_animation_frame_id = requestAnimationFrame(step_scroll);
 }
 
+function scroll_to_bottom_disclaimer(event)
+{
+        if (event)
+        {
+                event.preventDefault();
+        }
+        const disclaimer_section = document.getElementById("disclaimer_section");
+        if (disclaimer_section)
+        {
+                disclaimer_section.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        else
+        {
+                window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" });
+        }
+}
+
 function clear_pending_timers()
 {
         if (typeof active_scroll_cleanup === "function")
@@ -790,7 +807,10 @@ function handle_category_option_click(category_id, clicked_button)
                         " · " +
                         current_preloaded_draw.high_low_chim +
                         " — " +
-                        current_preloaded_draw.formula_name;
+                        current_preloaded_draw.formula_name +
+                        " (" +
+                        current_preloaded_draw.formula_name_english +
+                        ")";
         }
 
         const fortune_stage_section = document.getElementById("fortune_stage_section");
@@ -854,6 +874,12 @@ document.addEventListener("DOMContentLoaded", function initialize_page()
         scroll_page_to_top();
         update_scroll_top_button_visibility();
         get_audio_context();
+
+        const top_disclaimer_link = document.getElementById("top_disclaimer_link");
+        if (top_disclaimer_link)
+        {
+                top_disclaimer_link.addEventListener("click", scroll_to_bottom_disclaimer);
+        }
 
         const option_buttons = document.querySelectorAll(".option_choice_button[data-category_id]");
         for (let index = 0; index < option_buttons.length; index++)
