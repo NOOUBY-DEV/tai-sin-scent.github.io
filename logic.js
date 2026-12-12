@@ -19,6 +19,18 @@ const FORTUNE_CATEGORIES =
                 label_chinese: "學業/事業",
                 label_english: "School / Work",
                 source_section: "事業"
+        },
+        {
+                id: "health",
+                label_chinese: "健康",
+                label_english: "Health",
+                source_section: "健康"
+        },
+        {
+                id: "family",
+                label_chinese: "家庭",
+                label_english: "Family",
+                source_section: "家庭"
         }
 ];
 
@@ -192,6 +204,180 @@ const INGREDIENT_LOOKUP_BY_CHINESE =
 
 const FORTUNE_CATALOG =
 {
+        "健康":
+        [
+                {
+                        tier: "極大吉",
+                        tier_english: "Supreme Blessing",
+                        phrase: "春深不語，身輕如葉。",
+                        phrase_english: "Late spring speaks softly; the body feels light as a leaf.",
+                        formula_name: "輕身悅神方",
+                        formula_name_english: "Lightness & Uplift Blend",
+                        mechanism: "青蒿與薄荷清透微涼，佛手與陳皮理氣健脾，玫瑰舒展身心。此方香氣輕靈上揚，帶有清新的柑橘花草茶香，適合神清氣爽時佩戴，幫助維持氣血通暢與身心輕盈。",
+                        mechanism_english: "Sweet wormwood and peppermint feel crisp and cool, Buddha's hand and aged tangerine peel smooth qi, and rose eases tension.",
+                        ingredient_names: ["薄荷", "陳皮", "玫瑰", "佛手", "青蒿"]
+                },
+                {
+                        tier: "超大吉",
+                        tier_english: "Grand Blessing",
+                        phrase: "月落枕邊，氣順心安。",
+                        phrase_english: "Moonlight rests by the pillow; breath flows smoothly and heart is at ease.",
+                        formula_name: "安神定志方",
+                        formula_name_english: "Calm & Restful Blend",
+                        mechanism: "沉香與老山檀香作為強效定香基底，合歡花與玫瑰溫柔安撫，桂花增添愉悅甜香。香氣溫潤深沉，能透過嗅覺舒緩身心，享受一夜好眠與高品質休息。",
+                        mechanism_english: "Agarwood and old sandalwood anchor a deep base while albizia flower, rose, and sweet osmanthus bring gentle comfort.",
+                        ingredient_names: ["桂花", "合歡花", "沉香", "老山檀香", "玫瑰"]
+                },
+                {
+                        tier: "大大吉",
+                        tier_english: "Great Blessing",
+                        phrase: "微光入息，元氣充盈。",
+                        phrase_english: "Soft light enters with the breath as vitality fills up.",
+                        formula_name: "培元養氣方",
+                        formula_name_english: "Vitality & Warmth Blend",
+                        mechanism: "補氣需醒脾，以木香、陳皮與佛手理氣醒脾，搭配肉桂溫通經脈、老山檀香穩固底蘊。醇厚的草本木香與微辛感能溫和滋養，充沛活力，適合日常保養與元氣充電。",
+                        mechanism_english: "Costus root, aged tangerine peel, and Buddha's hand pair with warming cinnamon and old sandalwood for steady vitality.",
+                        ingredient_names: ["木香", "陳皮", "肉桂", "老山檀香", "佛手"]
+                },
+                {
+                        tier: "大吉",
+                        tier_english: "High Blessing",
+                        phrase: "靜水養心，從容自在。",
+                        phrase_english: "Still water nourishes the heart with unhurried ease.",
+                        formula_name: "靜心平肝方",
+                        formula_name_english: "Composed Mind Blend",
+                        mechanism: "青蒿與白芷芳香通竅，搭配茉莉帶來清雅白花香，薄荷與佛手清涼舒暢。此方清幽微涼的花草氣息能帶來內心的平靜與舒展，讓每日都保持心平氣和的好狀態。",
+                        mechanism_english: "Sweet wormwood and angelica root combine with light jasmine, cooling peppermint, and bright Buddha's hand.",
+                        ingredient_names: ["薄荷", "青蒿", "白芷", "茉莉", "佛手"]
+                },
+                {
+                        tier: "吉",
+                        tier_english: "Good Blessing",
+                        phrase: "晨露潤苗，元氣守護。",
+                        phrase_english: "Morning dew moistens young sprouts as vital energy stands guard.",
+                        formula_name: "清氣守護方",
+                        formula_name_english: "Crisp Shield Blend",
+                        mechanism: "傳統經典的草本守護香囊配方。蒼朮和艾葉清新空氣，廣藿香和石菖蒲芳香化濁。濃郁的木質草本揮發油能帶來滿滿的潔淨感，為日常出行建立一道清新的芳香保護屏障。",
+                        mechanism_english: "Atractylodes and mugwort pair with patchouli, sweet flag, angelica root, and peppermint for a clean, wood-herbal aroma.",
+                        ingredient_names: ["蒼朮", "白芷", "石菖蒲", "艾葉", "廣藿香", "薄荷"]
+                }
+        ],
+        "事業":
+        [
+                {
+                        tier: "極大吉",
+                        tier_english: "Supreme Blessing",
+                        phrase: "筆下生花，前程似錦。",
+                        phrase_english: "Ideas bloom on the page; bright prospects lie ahead.",
+                        formula_name: "啟智生慧方",
+                        formula_name_english: "Clarity & Insight Blend",
+                        mechanism: "沉香與老山檀香穩重定神、提升氣場，石菖蒲、迷迭香與薄荷能瞬間帶來極致的清涼穿透感，幫助大腦保持高度清晰與靈感湧現，在關鍵時刻大放異彩。",
+                        mechanism_english: "Agarwood and old sandalwood steady the mood while sweet flag, rosemary, and peppermint bring a crisp, alert finish.",
+                        ingredient_names: ["沉香", "石菖蒲", "迷迭香", "薄荷", "老山檀香"]
+                },
+                {
+                        tier: "超大吉",
+                        tier_english: "Grand Blessing",
+                        phrase: "燈火通明，志在青雲。",
+                        phrase_english: "Bright lamps shine on as ambition aims high.",
+                        formula_name: "提神明目方",
+                        formula_name_english: "Focus & Refresh Blend",
+                        mechanism: "薄荷與迷迭香富含提神醒腦的天然揮發物，香茅與佛手帶來清涼明目的檸檬柑橘草香。清透的氣息能瞬間注入專注力，讓思緒敏銳高效、一路順暢。",
+                        mechanism_english: "Peppermint and rosemary pair with lemongrass and Buddha's hand for a bright, citrus-herbal scent that feels crisp and awake.",
+                        ingredient_names: ["薄荷", "迷迭香", "青蒿", "香茅", "佛手"]
+                },
+                {
+                        tier: "大大吉",
+                        tier_english: "Great Blessing",
+                        phrase: "晨光入卷，智慧初開。",
+                        phrase_english: "Morning light reaches the pages as fresh insight awakens.",
+                        formula_name: "舒心展志方",
+                        formula_name_english: "Open Mind & Drive Blend",
+                        mechanism: "佛手與甜橙皮富含柑橘類精油，帶來明亮活力；玫瑰與茉莉愉悅心情，木香穩住節奏。清甜花果香能激發創造力與行動力，適合開展新計畫時佩戴，保持積極正向的探索熱忱。",
+                        mechanism_english: "Buddha's hand and sweet orange peel add citrus brightness, rose and jasmine soften the mood, and costus root anchors the blend.",
+                        ingredient_names: ["佛手", "木香", "甜橙皮", "玫瑰", "茉莉"]
+                },
+                {
+                        tier: "大吉",
+                        tier_english: "High Blessing",
+                        phrase: "靜水藏珠，蓄勢騰飛。",
+                        phrase_english: "Still waters hold pearls while momentum gathers to rise.",
+                        formula_name: "沉心靜氣方",
+                        formula_name_english: "Composed Focus Blend",
+                        mechanism: "以蒼朮與廣藿香調和氣息，木香帶來中式靜謐的木質香氣，完美契合檀香與沉香的雙重木質調。沉穩厚實的香氣能讓人從容定心、穩健前行，迎接亮眼成果。",
+                        mechanism_english: "Atractylodes and patchouli blend with costus root, old sandalwood, and agarwood for a calm, wood-forward aroma.",
+                        ingredient_names: ["老山檀香", "蒼朮", "沉香", "木香", "廣藿香"]
+                },
+                {
+                        tier: "吉",
+                        tier_english: "Good Blessing",
+                        phrase: "順風順水，豁然開朗。",
+                        phrase_english: "With fair wind and smooth water, the outlook opens wide.",
+                        formula_name: "暢意開懷方",
+                        formula_name_english: "Clear Outlook Blend",
+                        mechanism: "陳皮、木香與佛手強效順暢氣息，薄荷與青蒿帶來清涼開闊感。此方帶有獨特的柑橘草本清香，能幫助打開思路、轉換全新視角，讓工作節奏更加流暢自如。",
+                        mechanism_english: "Aged tangerine peel, costus root, and Buddha's hand meet cooling peppermint and sweet wormwood for an open, airy finish.",
+                        ingredient_names: ["陳皮", "木香", "佛手", "薄荷", "青蒿"]
+                }
+        ],
+        "家庭":
+        [
+                {
+                        tier: "極大吉",
+                        tier_english: "Supreme Blessing",
+                        phrase: "燈暖一屋，笑語常棲。",
+                        phrase_english: "Warm lamps fill the house and laughter lingers daily.",
+                        formula_name: "滿室生香方",
+                        formula_name_english: "Warm Hearth Blend",
+                        mechanism: "桂花甜潤，肉桂帶有溫暖馥郁的辛香，陳皮與甜橙皮增添陽光果香，老山檀香提供沉穩的木質底蘊。能營造出如冬日暖陽般的家庭氛圍，增進家人之間的幸福凝聚力。",
+                        mechanism_english: "Sweet osmanthus, warm cinnamon, aged tangerine peel, sweet orange peel, and old sandalwood create a cozy, welcoming home note.",
+                        ingredient_names: ["桂花", "肉桂", "陳皮", "老山檀香", "甜橙皮"]
+                },
+                {
+                        tier: "超大吉",
+                        tier_english: "Grand Blessing",
+                        phrase: "風過窗紗，滿室清歡。",
+                        phrase_english: "Breeze passes the sheer curtain, bringing quiet joy through the room.",
+                        formula_name: "清心和氣方",
+                        formula_name_english: "Breezy Harmony Blend",
+                        mechanism: "茉莉與桂花清雅脫俗，香茅與佛手富含天然清新成分，淨化居家空氣，薄荷增添一絲微涼。帶來如微風拂過般的清爽愜意，讓家中時時刻刻充滿歡聲笑語。",
+                        mechanism_english: "Jasmine and osmanthus pair with bright lemongrass, Buddha's hand, and a light touch of peppermint for an airy room scent.",
+                        ingredient_names: ["茉莉", "香茅", "薄荷", "佛手", "桂花"]
+                },
+                {
+                        tier: "大大吉",
+                        tier_english: "Great Blessing",
+                        phrase: "露棲階前，和氣綿長。",
+                        phrase_english: "Dew settles on the steps as lasting harmony grows.",
+                        formula_name: "安居寧神方",
+                        formula_name_english: "Peaceful Home Blend",
+                        mechanism: "佛手與桂花帶來溫柔能量，合歡花與玫瑰象徵和合美滿，老山檀香增添安穩感。香氣柔和且充滿安全感，讓家人相處更加融洽，家庭氣氛溫馨升溫。",
+                        mechanism_english: "Buddha's hand and osmanthus join albizia flower, rose, and old sandalwood for a soft, steady household aroma.",
+                        ingredient_names: ["合歡花", "老山檀香", "佛手", "玫瑰", "桂花"]
+                },
+                {
+                        tier: "大吉",
+                        tier_english: "High Blessing",
+                        phrase: "花開滿園，相伴暖心。",
+                        phrase_english: "Blossoms fill the garden and warm companionship stays close.",
+                        formula_name: "溫陽暖居方",
+                        formula_name_english: "Sunny Comfort Blend",
+                        mechanism: "以甜橙皮與桂花點綴艾葉與肉桂的溫暖，白芷通竅提香，氣味明亮醇厚、溫潤怡人。為居家空間注入滿滿的陽光氣息與生機活力，讓一家人倍感溫馨舒適。",
+                        mechanism_english: "Sweet orange peel and osmanthus brighten mugwort, cinnamon, and angelica root with a warm, sunny balance.",
+                        ingredient_names: ["艾葉", "甜橙皮", "肉桂", "桂花", "白芷"]
+                },
+                {
+                        tier: "吉",
+                        tier_english: "Good Blessing",
+                        phrase: "吉祥安康，家和萬事興。",
+                        phrase_english: "Peace and wellness prevail; harmony at home brings everything forward.",
+                        formula_name: "淨宅納福方",
+                        formula_name_english: "Fresh Sanctuary Blend",
+                        mechanism: "結合香茅、廣藿香、艾葉與蒼朮的天然草本揮發油，搭配白芷的純淨草本香，極具穿透力，能讓居家環境保持乾爽清新、潔淨宜人，全方位守護全家的安寧與幸福。",
+                        mechanism_english: "Lemongrass, patchouli, mugwort, atractylodes, and angelica root deliver a crisp, dry herbal scent for living spaces.",
+                        ingredient_names: ["香茅", "廣藿香", "艾葉", "蒼朮", "白芷"]
+                }
+        ],
         "財運":
         [
                 {
@@ -203,7 +389,7 @@ const FORTUNE_CATALOG =
                         formula_name_english: "Wealth & Qi Gathering Blend",
                         mechanism: "檀香與沉香穩住強大氣場，肉桂與陳皮的濃郁香氣自古寓意豐饒富足，迷迭香與石菖蒲維持清晰決策力。香氣華貴豐滿，幫助凝聚好運與豐盛能量。",
                         mechanism_english: "Sandalwood and agarwood ground a strong aura, cinnamon and aged tangerine peel evoke abundance, and rosemary with sweet flag support sharp decisions.",
-                        ingredient_names: ["老山檀香", "沉香", "肉桂", "迷迭香", "石菖蒲"]
+                        ingredient_names: ["老山檀香", "沉香", "肉桂", "迷迭香", "石菖蒲", "陳皮"]
                 },
                 {
                         tier: "超大吉",
@@ -307,64 +493,6 @@ const FORTUNE_CATALOG =
                         mechanism_english: "Sweet orange peel, albizia flower, and rose add soft floral-citrus warmth, lifted by a cool hint of sweet wormwood and peppermint.",
                         ingredient_names: ["薄荷", "玫瑰", "青蒿", "甜橙皮", "合歡花"]
                 }
-        ],
-        "事業":
-        [
-                {
-                        tier: "極大吉",
-                        tier_english: "Supreme Blessing",
-                        phrase: "筆下生花，前程似錦。",
-                        phrase_english: "Ideas bloom on the page; bright prospects lie ahead.",
-                        formula_name: "啟智生慧方",
-                        formula_name_english: "Clarity & Insight Blend",
-                        mechanism: "沉香與老山檀香穩重定神、提升氣場，石菖蒲、迷迭香與薄荷能瞬間帶來極致的清涼穿透感，幫助大腦保持高度清晰與靈感湧現，在關鍵時刻大放異彩。",
-                        mechanism_english: "Agarwood and old sandalwood steady the mood while sweet flag, rosemary, and peppermint bring a crisp, alert finish.",
-                        ingredient_names: ["沉香", "石菖蒲", "迷迭香", "薄荷", "老山檀香"]
-                },
-                {
-                        tier: "超大吉",
-                        tier_english: "Grand Blessing",
-                        phrase: "燈火通明，志在青雲。",
-                        phrase_english: "Bright lamps shine on as ambition aims high.",
-                        formula_name: "提神明目方",
-                        formula_name_english: "Focus & Refresh Blend",
-                        mechanism: "薄荷與迷迭香富含提神醒腦的天然揮發物，香茅與佛手帶來清涼明目的檸檬柑橘草香。清透的氣息能瞬間注入專注力，讓思緒敏銳高效、一路順暢。",
-                        mechanism_english: "Peppermint and rosemary pair with lemongrass and Buddha's hand for a bright, citrus-herbal scent that feels crisp and awake.",
-                        ingredient_names: ["薄荷", "迷迭香", "青蒿", "香茅", "佛手"]
-                },
-                {
-                        tier: "大大吉",
-                        tier_english: "Great Blessing",
-                        phrase: "晨光入卷，智慧初開。",
-                        phrase_english: "Morning light reaches the pages as fresh insight awakens.",
-                        formula_name: "舒心展志方",
-                        formula_name_english: "Open Mind & Drive Blend",
-                        mechanism: "佛手與甜橙皮富含柑橘類精油，帶來明亮活力；玫瑰與茉莉愉悅心情，木香穩住節奏。清甜花果香能激發創造力與行動力，適合開展新計畫時佩戴，保持積極正向的探索熱忱。",
-                        mechanism_english: "Buddha's hand and sweet orange peel add citrus brightness, rose and jasmine soften the mood, and costus root anchors the blend.",
-                        ingredient_names: ["佛手", "木香", "甜橙皮", "玫瑰", "茉莉"]
-                },
-                {
-                        tier: "大吉",
-                        tier_english: "High Blessing",
-                        phrase: "靜水藏珠，蓄勢騰飛。",
-                        phrase_english: "Still waters hold pearls while momentum gathers to rise.",
-                        formula_name: "沉心靜氣方",
-                        formula_name_english: "Composed Focus Blend",
-                        mechanism: "以蒼朮與廣藿香調和氣息，木香帶來中式靜謐的木質香氣，完美契合檀香與沉香的雙重木質調。沉穩厚實的香氣能讓人從容定心、穩健前行，迎接亮眼成果。",
-                        mechanism_english: "Atractylodes and patchouli blend with costus root, old sandalwood, and agarwood for a calm, wood-forward aroma.",
-                        ingredient_names: ["老山檀香", "蒼朮", "沉香", "木香", "廣藿香"]
-                },
-                {
-                        tier: "吉",
-                        tier_english: "Good Blessing",
-                        phrase: "順風順水，豁然開朗。",
-                        phrase_english: "With fair wind and smooth water, the outlook opens wide.",
-                        formula_name: "暢意開懷方",
-                        formula_name_english: "Clear Outlook Blend",
-                        mechanism: "陳皮、木香與佛手強效順暢氣息，薄荷與青蒿帶來清涼開闊感。此方帶有獨特的柑橘草本清香，能幫助打開思路、轉換全新視角，讓工作節奏更加流暢自如。",
-                        mechanism_english: "Aged tangerine peel, costus root, and Buddha's hand meet cooling peppermint and sweet wormwood for an open, airy finish.",
-                        ingredient_names: ["陳皮", "木香", "佛手", "薄荷", "青蒿"]
-                }
         ]
 };
 
@@ -416,6 +544,7 @@ function preload_fortune_draw(category_id)
                 formula_name_english: chosen_entry.formula_name_english,
                 mechanism: chosen_entry.mechanism,
                 mechanism_english: chosen_entry.mechanism_english,
+                all_ingredient_names: [...chosen_entry.ingredient_names],
                 ingredients: selected_ingredients
         };
 

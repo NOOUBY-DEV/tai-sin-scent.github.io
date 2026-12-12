@@ -148,7 +148,7 @@ body
         flex-wrap: wrap;
         align-items: center;
         justify-content: center;
-        gap: 24px;
+        gap: 20px;
 }
 
 .option_choice_button
@@ -157,9 +157,9 @@ body
         color: var(--outline_black);
         border: var(--outline_width) solid var(--outline_black);
         border-radius: 15px;
-        padding: 24px 44px;
+        padding: 22px 38px;
         font-family: inherit;
-        font-size: clamp(1.35rem, 2.8vw, 2.1rem);
+        font-size: clamp(1.25rem, 2.5vw, 1.95rem);
         font-weight: 700;
         letter-spacing: 0.1em;
         cursor: pointer;
@@ -699,7 +699,7 @@ body
 
         .option_choice_button
         {
-                padding: 20px 34px;
+                padding: 18px 30px;
         }
 
         .fortune_stage_section
@@ -775,12 +775,12 @@ body
 
         .option_button_group
         {
-                gap: 14px;
+                gap: 12px;
         }
 
         .option_choice_button
         {
-                padding: 16px 24px;
+                padding: 14px 20px;
                 border-radius: 12px;
         }
 
@@ -889,8 +889,8 @@ body
 
         .option_choice_button
         {
-                padding: 14px 26px;
-                font-size: clamp(1.15rem, 3.8vh, 1.7rem);
+                padding: 12px 22px;
+                font-size: clamp(1.1rem, 3.6vh, 1.6rem);
                 border-radius: 12px;
         }
 
